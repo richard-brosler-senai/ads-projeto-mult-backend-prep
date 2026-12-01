@@ -30,13 +30,7 @@ public class LancamentoController {
     public List<LancamentoResponse> listar(@AuthenticationPrincipal Jwt jwt) {
         return service.listar(Long.valueOf(jwt.getSubject()));
     }
-
-    /* TODO: Ajustar os itens abaixo:
-       substituindo @PathVariable Long usuarioId por @AuthenticationPrincipal Jwt jwt
-       usuarioId por Long.valueOf(jwt.getSubject())
-       na atividade autonoma
-       */
-    
+  
     @PostMapping
     public ResponseEntity<LancamentoResponse> cadastrar(
     		@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody LancamentoRequest dados) {
